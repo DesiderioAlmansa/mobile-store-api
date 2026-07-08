@@ -18,16 +18,16 @@ Esta API da soporte a una miniaplicación de venta de dispositivos móviles con 
 
 ## 2. Tecnologías y herramientas utilizadas
 
-| Herramienta | Versión | Rol en el proyecto |
-|---|---|---|
-| **Java** | 17 | Lenguaje de implementación |
+| Herramienta | Versión | Rol en el proyecto                                                                     |
+|---|---|----------------------------------------------------------------------------------------|
+| **Java** | 17 | Lenguaje de implementación                                                             |
 | **Spring Boot** | 4.1.0 | Framework de aplicación: arranque, inyección de dependencias, configuración automática |
-| **Gradle** | (wrapper `gradlew`) | gestión de dependencias, compilación, tests y ejecución |
-| **Spring Web (MVC)** | - | Exposición de endpoints REST (`@RestController`) |
-| **Spring Validation** | - | Validación de datos de entrada (`@Valid`, `@NotBlank`) en el body de las peticiones |
-| **Lombok** | - | Reduce código repetitivo (getters/constructores) mediante anotaciones |
-| **springdoc-openapi** | 3.0.3 | Genera automáticamente la especificación OpenAPI 3 y la interfaz visual Swagger UI |
-| **JUnit / Spring Boot Test** | - | Framework de test unitario e integración |
+| **Gradle** | (wrapper `gradlew`) | Gestión de dependencias, compilación, tests y ejecución                               |
+| **Spring Web (MVC)** | - | Exposición de endpoints REST (`@RestController`)                                       |
+| **Spring Validation** | - | Validación de datos de entrada (`@Valid`, `@NotBlank`) en el body de las peticiones    |
+| **Lombok** | - | Reduce código repetitivo (getters/constructores) mediante anotaciones                  |
+| **springdoc-openapi** | 3.0.3 | Genera automáticamente la especificación OpenAPI 3 y la interfaz visual Swagger UI     |
+| **JUnit / Spring Boot Test** | - | Framework de test unitario e integración                                               |
 
 
 ---
@@ -55,8 +55,8 @@ src/main/java/com/itx/mobilestore
     └── CorsConfig.java     -> Configuración de CORS para permitir peticiones desde Angular
 ```
 - **domain**: es el núcleo de la aplicación, no depende de Spring ni de ningún framework externo. Contiene las reglas y el modelo de negocio (qué es un producto, qué es la cesta). Esto permite testear la lógica de negocio de forma aislada y facilita cambiar de framework o de tecnología de persistencia sin tocar esta capa.
-- **application**: orquesta los casos de uso combinando el dominio. Aquí vive el "qué hace la aplicación" (obtener productos, añadir a la cesta), sin saber cómo se expone (REST, GraphQL, etc.) ni cómo se guardan los datos.
-- **infrastructure**: implementa los detalles técnicos definidos como interfaces en el dominio (en este caso, repositorios en memoria; en un proyecto real serían repositorios contra una base de datos).
+- **application**: orquesta los casos de uso combinando el dominio. Aquí vive el "qué hace la aplicación" (obtener productos, añadir a la cesta), sin saber cómo se expone ni cómo se guardan los datos.
+- **infrastructure**: implementa los interfaces en el dominio (en este caso, repositorios en memoria; en un proyecto real serían repositorios contra una base de datos).
 - **interfaces**: es el punto de entrada externo, en este caso HTTP/REST. Traduce peticiones HTTP a llamadas a los servicios de aplicación y las respuestas de estos a JSON, incluyendo el tratamiento de errores (`GlobalExceptionHandler`).
 - **config**: configuración transversal de infraestructura de Spring que no pertenece a ninguna capa de negocio (Swagger, CORS).
 
@@ -85,13 +85,13 @@ Desde Swagger UI se pueden ver los endpoints agrupados por tags (`Products`, `Ca
 2. Compilar el proyecto y descargar dependencias:
 
    ```bash
-   gradle build
+   ./gradlew build
    ```
 
 3. Arrancar la aplicación:
 
    ```bash
-   gradle bootRun
+   ./gradlew bootRun
    ```
 
 4. La API quedará disponible en `http://localhost:8080`.
@@ -100,8 +100,10 @@ Desde Swagger UI se pueden ver los endpoints agrupados por tags (`Products`, `Ca
 ### Ejecutar los tests
 
 ```bash
-gradle test
+./gradlew test
 ```
+
+Se cubren los casos principales de la API: Arranque del contexto, Lógica de servicios, Endpoints REST, Manejo de errores.
 
 ---
 
